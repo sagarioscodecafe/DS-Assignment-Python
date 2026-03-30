@@ -1,0 +1,234 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+\
+# \uc0\u55357 \u56613  1. Python List vs Tuple\
+\
+| Feature     | List         | Tuple       |\
+| ----------- | ------------ | ----------- |\
+| Mutability  | \uc0\u9989  Mutable    | \u10060  Immutable |\
+| Syntax      | `[1,2,3]`    | `(1,2,3)`   |\
+| Performance | Slower       | Faster      |\
+| Use case    | Dynamic data | Fixed data  |\
+\
+```python\
+l = [1, 2, 3]\
+l[0] = 10  # allowed\
+\
+t = (1, 2, 3)\
+# t[0] = 10 \uc0\u10060  error\
+```\
+\
+\
+`==` vs `is`\
+\
+* `==` \uc0\u8594  compares **values**\
+* `is` \uc0\u8594  compares **memory reference (identity)**\
+\
+```python\
+a = [1,2]\
+b = [1,2]\
+\
+print(a == b)  # True\
+print(a is b)  # False\
+```\
+\
+---\
+\
+Swap Without Temp Variable\
+\
+```python\
+a = 5\
+b = 10\
+\
+a, b = b, a\
+\
+print(a, b)  # 10 5\
+```\
+\
+\
+\
+Handle Missing Values (Pandas)\
+\
+```python\
+import pandas as pd\
+\
+df.fillna(0)          # replace with 0\
+df.dropna()           # remove rows\
+df['col'].fillna(df['col'].mean())  # replace with mean\
+\
+\
+\
+\
+ List Comprehension\
+\
+Short way to create lists:\
+\
+```python\
+squares = [x*x for x in range(5)]\
+# [0,1,4,9,16]\
+```\
+\
+With condition:\
+\
+```python\
+even = [x for x in range(10) if x % 2 == 0]\
+```\
+\
+\
+\
+ Lambda Function\
+\
+Anonymous (inline) function:\
+\
+```python\
+add = lambda a, b: a + b\
+print(add(2,3))  # 5\
+```\
+\
+Practical use:\
+\
+```python\
+nums = [1,2,3]\
+result = list(map(lambda x: x*2, nums))\
+```\
+\
+\
+\
+Feature Scaling\
+\
+Using **Standardization**:\
+\
+```python\
+from sklearn.preprocessing import StandardScaler\
+\
+scaler = StandardScaler()\
+X_scaled = scaler.fit_transform(X)\
+```\
+\
+Using **Normalization**:\
+\
+```python\
+from sklearn.preprocessing import MinMaxScaler\
+\
+scaler = MinMaxScaler()\
+X_scaled = scaler.fit_transform(X)\
+```\
+\
+\
+ Python Decorators\
+\
+Used to **modify function behavior** without changing code.\
+\
+```python\
+def my_decorator(func):\
+    def wrapper():\
+        print("Before")\
+        func()\
+        print("After")\
+    return wrapper\
+\
+@my_decorator\
+def say_hello():\
+    print("Hello")\
+\
+say_hello()\
+```\
+\
+\
+\
+ NumPy Role\
+\
+* Fast numerical computations\
+* Multi-dimensional arrays\
+* Vectorized operations\
+\
+```python\
+import numpy as np\
+\
+arr = np.array([1,2,3])\
+print(arr * 2)  # [2,4,6]\
+```\
+\
+\uc0\u55357 \u56393  Much faster than Python loops\
+\
+Factorial (Recursion)\
+\
+```python\
+def factorial(n):\
+    if n == 0 or n == 1:\
+        return 1\
+    return n * factorial(n-1)\
+\
+print(factorial(5))  # 120\
+```\
+\
+\
+\
+Handle Categorical Variables\
+\
+### Label Encoding\
+\
+```python\
+from sklearn.preprocessing import LabelEncoder\
+\
+le = LabelEncoder()\
+df['col'] = le.fit_transform(df['col'])\
+```\
+\
+### One-Hot Encoding\
+\
+```python\
+pd.get_dummies(df)\
+```\
+\
+---\
+\
+ map() vs filter()\
+\
+### map \uc0\u8594  apply function\
+\
+```python\
+nums = [1,2,3]\
+result = list(map(lambda x: x*2, nums))\
+```\
+\
+### filter \uc0\u8594  condition\
+\
+```python\
+nums = [1,2,3,4]\
+result = list(filter(lambda x: x%2==0, nums))\
+```\
+\
+ Shallow vs Deep Copy\
+\
+### Shallow Copy\
+\
+* Copies reference of nested objects\
+\
+```python\
+import copy\
+a = [[1,2],[3,4]]\
+b = copy.copy(a)\
+```\
+\
+### Deep Copy\
+\
+* Copies everything recursively\
+\
+```python\
+b = copy.deepcopy(a)\
+```\
+\
+\uc0\u55357 \u56393  Difference:\
+\
+* Shallow \uc0\u8594  changes inside reflect\
+* Deep \uc0\u8594  completely independent\
+\
+\
+}
